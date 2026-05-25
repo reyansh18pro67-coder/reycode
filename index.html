@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#6c63ff"/>
+  <title>ReyCode 🚀 - Learn to Code!</title>
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html, body { width:100%; min-height:100%; }
+    body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#f0f8ff; color:#333; overflow-x:hidden; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background:linear-gradient(135deg,#6c63ff,#48c9b0);
+      padding:0 20px;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      position:sticky; top:0; z-index:9999;
+      height:60px;
+    }
+    .logo { font-size:1.5rem; font-weight:900; color:white; letter-spacing:1px; cursor:pointer; user-select:none; }
+    .logo span { color:#ffe066; }
+    /* Desktop nav */
+    .nav-links { list-style:none; display:flex; gap:8px; }
+    .nav-links li a {
+      color:white; text-decoration:none; font-size:0.88rem; font-weight:600;
+      padding:8px 14px; border-radius:20px; transition:background 0.3s; cursor:pointer; display:block; white-space:nowrap;
+    }
+    .nav-links li a:hover { background:rgba(255,255,255,0.25); }
+    /* Hamburger */
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; border-radius:8px; transition:background 0.2s; }
+    .hamburger:hover { background:rgba(255,255,255,0.2); }
+    .hamburger span { display:block; width:24px; height:3px; background:white; border-radius:4px; transition:all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+    /* Mobile menu */
+    .mobile-menu {
+      display:none; position:fixed; top:60px; left:0; right:0;
+      background:linear-gradient(135deg,#6c63ff,#48c9b0);
+      z-index:9998; padding:16px; box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      flex-direction:column; gap:8px;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      color:white; text-decoration:none; font-size:1rem; font-weight:700;
+      padding:14px 18px; border-radius:12px; background:rgba(255,255,255,0.15);
+      cursor:pointer; display:block; transition:background 0.2s;
+    }
+    .mobile-menu a:hover { background:rgba(255,255,255,0.3); }
+
+    /* ===== VIEWS ===== */
+    .view { display:none; }
+    .view.active { display:block; }
+
+    /* ===== HERO ===== */
+    .hero { background:linear-gradient(135deg,#a29bfe,#81ecec); text-align:center; padding:50px 20px 60px; }
+    .hero .mascot { font-size:4.5rem; margin-bottom:10px; }
+    .hero h1 { font-size:clamp(1.8rem,5vw,3rem); color:white; text-shadow:2px 2px 8px rgba(0,0,0,0.2); margin-bottom:14px; }
+    .hero p { font-size:clamp(1rem,2.5vw,1.3rem); color:white; margin-bottom:26px; }
+    .btn-start {
+      background:#ffe066; color:#333; border:none; padding:14px 36px;
+      border-radius:50px; font-size:clamp(1rem,2.5vw,1.2rem); font-weight:800; cursor:pointer;
+      box-shadow:0 6px 20px rgba(0,0,0,0.2); transition:transform 0.2s,box-shadow 0.2s;
+      text-decoration:none; display:inline-block; touch-action:manipulation;
+    }
+    .btn-start:active { transform:scale(0.97); }
+
+    /* ===== TOPICS ===== */
+    .section-title { text-align:center; font-size:clamp(1.4rem,4vw,2rem); margin:40px 0 8px; color:#6c63ff; font-weight:800; }
+    .section-sub { text-align:center; color:#888; margin-bottom:28px; font-size:0.95rem; padding:0 16px; }
+    .topics { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; padding:0 16px 50px; max-width:900px; margin:0 auto; }
+    .card {
+      background:white; border-radius:18px; padding:22px 16px; text-align:center;
+      box-shadow:0 6px 20px rgba(108,99,255,0.1); transition:transform 0.25s,box-shadow 0.25s;
+      cursor:pointer; border-top:5px solid var(--color); text-decoration:none; color:inherit; display:block;
+      touch-action:manipulation;
+    }
+    .card:active { transform:scale(0.96); }
+    @media(hover:hover){ .card:hover { transform:translateY(-6px); box-shadow:0 12px 28px rgba(108,99,255,0.18); } }
+    .card .icon { font-size:2.8rem; margin-bottom:10px; }
+    .card h3 { font-size:1rem; font-weight:800; color:#333; margin-bottom:6px; }
+    .card p { font-size:0.78rem; color:#888; }
+    .badge { display:inline-block; background:var(--color); color:white; font-size:0.68rem; font-weight:700; padding:3px 9px; border-radius:20px; margin-top:8px; }
+
+    /* ===== LESSON ===== */
+    .lesson-area { max-width:860px; margin:0 auto; padding:16px 14px 50px; }
+    .lesson-header { background:linear-gradient(135deg,#6c63ff,#a29bfe); color:white; padding:20px 24px; border-radius:14px 14px 0 0; font-size:clamp(1.1rem,3vw,1.4rem); font-weight:800; }
+    .lesson-body { background:white; border-radius:0 0 14px 14px; padding:22px 20px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+    .lesson-body h2 { color:#6c63ff; margin-bottom:10px; font-size:1.15rem; }
+    .lesson-body p { line-height:1.8; margin-bottom:14px; color:#555; font-size:0.95rem; }
+    .code-box { background:#1e1e2e; color:#cdd6f4; padding:16px; border-radius:10px; font-family:'Courier New',monospace; font-size:clamp(0.75rem,2vw,0.9rem); line-height:1.7; overflow-x:auto; margin-bottom:18px; -webkit-overflow-scrolling:touch; }
+    .code-box .kw{color:#cba6f7} .code-box .tag{color:#89b4fa} .code-box .attr{color:#a6e3a1} .code-box .val{color:#fab387} .code-box .cmt{color:#6c7086;font-style:italic} .code-box .str{color:#a6e3a1}
+    .try-it { background:#f8f9ff; border-radius:12px; padding:18px; margin-top:18px; border:2px dashed #a29bfe; }
+    .try-it h3 { color:#6c63ff; margin-bottom:12px; font-size:1rem; }
+    .try-it textarea { width:100%; height:130px; background:#1e1e2e; color:#cdd6f4; border:none; border-radius:8px; padding:12px; font-family:'Courier New',monospace; font-size:0.85rem; resize:vertical; outline:none; -webkit-overflow-scrolling:touch; }
+    .run-btn { margin-top:10px; background:#48c9b0; color:white; border:none; padding:11px 24px; border-radius:28px; font-size:0.95rem; font-weight:700; cursor:pointer; touch-action:manipulation; }
+    .run-btn:active { background:#36b5a0; }
+    .output-frame { margin-top:14px; border:3px solid #a29bfe; border-radius:10px; background:white; min-height:90px; }
+    .output-frame iframe { width:100%; min-height:110px; border:none; }
+    .back-btn { background:#ffe066; border:none; padding:10px 22px; border-radius:28px; font-size:0.9rem; font-weight:700; cursor:pointer; margin-bottom:16px; color:#333; display:inline-flex; align-items:center; gap:6px; touch-action:manipulation; }
+    .back-btn:active { background:#ffd700; }
+    .steps { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+    .step-btn { padding:7px 16px; border-radius:28px; border:2px solid #6c63ff; background:white; color:#6c63ff; font-weight:700; cursor:pointer; transition:all 0.2s; font-size:0.85rem; touch-action:manipulation; }
+    .step-btn.active,.step-btn:active { background:#6c63ff; color:white; }
+    .quiz-box { background:linear-gradient(135deg,#ffeaa7,#fdcb6e); border-radius:12px; padding:20px; margin-top:20px; }
+    .quiz-box h3 { font-size:1rem; color:#333; margin-bottom:14px; }
+    .quiz-options { display:flex; flex-direction:column; gap:9px; }
+    .quiz-options button { background:white; border:2px solid #fdcb6e; padding:11px 16px; border-radius:9px; font-size:0.9rem; cursor:pointer; text-align:left; font-weight:600; touch-action:manipulation; }
+    .quiz-options button.correct { background:#d4edda; border-color:#28a745; color:#155724; }
+    .quiz-options button.wrong { background:#f8d7da; border-color:#dc3545; color:#721c24; }
+    .quiz-result { margin-top:10px; font-weight:700; font-size:0.95rem; min-height:22px; }
+    .prog-wrap { background:#e0e0e0; border-radius:50px; height:10px; margin:8px 0 4px; overflow:hidden; }
+    .prog-fill { height:100%; border-radius:50px; background:linear-gradient(90deg,#6c63ff,#48c9b0); transition:width 0.5s ease; }
+
+    /* ===== PROGRESS VIEW ===== */
+    .progress-view { max-width:860px; margin:0 auto; padding:30px 14px 60px; }
+    .progress-view h1 { text-align:center; color:#6c63ff; font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:6px; }
+    .prog-subtitle { text-align:center; color:#888; margin-bottom:30px; font-size:0.9rem; }
+    .xp-bar-wrap { background:linear-gradient(135deg,#6c63ff,#48c9b0); border-radius:18px; padding:22px 20px; color:white; margin-bottom:24px; text-align:center; }
+    .xp-level { font-size:2.2rem; font-weight:900; }
+    .xp-label { font-size:0.95rem; opacity:0.85; margin-bottom:12px; }
+    .xp-outer { background:rgba(255,255,255,0.3); border-radius:50px; height:16px; overflow:hidden; }
+    .xp-inner { height:100%; border-radius:50px; background:#ffe066; transition:width 0.6s; }
+    .xp-text { font-size:0.82rem; margin-top:6px; opacity:0.9; }
+    .stats-row { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:24px; }
+    @media(min-width:500px){ .stats-row { grid-template-columns:repeat(4,1fr); } }
+    .stat-box { background:white; border-radius:12px; padding:16px 10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.07); }
+    .stat-box .s-num { font-size:1.8rem; font-weight:900; color:#6c63ff; }
+    .stat-box .s-label { font-size:0.75rem; color:#888; margin-top:3px; }
+    .progress-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-bottom:28px; }
+    .progress-card { background:white; border-radius:14px; padding:18px; box-shadow:0 4px 12px rgba(0,0,0,0.07); border-left:5px solid var(--color); }
+    .progress-card h3 { font-size:1rem; font-weight:800; margin-bottom:5px; }
+    .progress-card .pc-bar-wrap { background:#eee; border-radius:50px; height:9px; margin:7px 0 3px; }
+    .progress-card .pc-bar-fill { height:100%; border-radius:50px; background:var(--color); transition:width 0.5s; }
+    .progress-card .pc-txt { font-size:0.78rem; color:#888; }
+    .badges-section h2 { color:#6c63ff; font-size:1.3rem; font-weight:800; margin-bottom:14px; }
+    .badges-grid { display:flex; flex-wrap:wrap; gap:12px; }
+    .badge-item { background:white; border-radius:14px; padding:14px 16px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,0.07); min-width:90px; opacity:0.3; transition:all 0.3s; }
+    .badge-item.earned { opacity:1; box-shadow:0 6px 18px rgba(108,99,255,0.18); }
+    .badge-item .b-icon { font-size:2.2rem; }
+    .badge-item .b-name { font-size:0.7rem; font-weight:700; color:#555; margin-top:5px; }
+
+    /* ===== GAMES VIEW ===== */
+    .games-view { max-width:960px; margin:0 auto; padding:30px 14px 60px; }
+    .games-view h1 { text-align:center; color:#6c63ff; font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:6px; }
+    .games-subtitle { text-align:center; color:#888; margin-bottom:30px; font-size:0.9rem; }
+    .game-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; margin-bottom:30px; }
+    .game-card { background:white; border-radius:18px; padding:24px 20px; text-align:center; box-shadow:0 6px 18px rgba(0,0,0,0.09); cursor:pointer; transition:transform 0.25s,box-shadow 0.25s; border-top:5px solid var(--gc); touch-action:manipulation; }
+    .game-card:active { transform:scale(0.97); }
+    @media(hover:hover){ .game-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(0,0,0,0.14); } }
+    .game-card .g-icon { font-size:3.5rem; margin-bottom:12px; }
+    .game-card h3 { font-size:1.2rem; font-weight:800; margin-bottom:7px; }
+    .game-card p { font-size:0.82rem; color:#888; margin-bottom:14px; }
+    .play-btn { background:var(--gc); color:white; border:none; padding:10px 24px; border-radius:28px; font-size:0.9rem; font-weight:700; cursor:pointer; touch-action:manipulation; }
+
+    /* ===== GAME AREA ===== */
+    .game-play-area { display:none; }
+    .game-play-area.active { display:block; }
+    .game-frame { background:white; border-radius:14px; padding:18px; box-shadow:0 6px 18px rgba(0,0,0,0.09); }
+    .game-frame h2 { color:#6c63ff; font-size:1.3rem; font-weight:800; margin-bottom:6px; }
+    .game-controls-info { background:#f0f8ff; border-radius:9px; padding:10px 14px; font-size:0.82rem; color:#555; margin-bottom:16px; line-height:1.7; }
+    canvas { display:block; border-radius:10px; touch-action:none; }
+
+    /* TTT */
+    .ttt-board { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:300px; margin:0 auto 18px; }
+    .ttt-cell { background:#f0f0ff; border:3px solid #a29bfe; border-radius:10px; aspect-ratio:1; font-size:2.8rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; touch-action:manipulation; min-height:80px; }
+    .ttt-cell:active { background:#e0e0ff; }
+    .ttt-cell.x { color:#e17055; } .ttt-cell.o { color:#0984e3; } .ttt-cell.win { background:#d4edda!important; }
+    .ttt-status { text-align:center; font-size:1.1rem; font-weight:700; margin-bottom:14px; color:#6c63ff; min-height:28px; }
+    .ttt-btn { background:#6c63ff; color:white; border:none; padding:10px 26px; border-radius:28px; font-size:0.95rem; font-weight:700; cursor:pointer; display:block; margin:0 auto; touch-action:manipulation; }
+    .ttt-score { display:flex; justify-content:center; gap:14px; margin-bottom:16px; flex-wrap:wrap; }
+    .ttt-score div { background:white; border-radius:10px; padding:8px 16px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.09); font-weight:700; }
+    .mode-btns { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+    .mode-btn { padding:8px 16px; border-radius:20px; border:2px solid #6c63ff; font-weight:700; cursor:pointer; font-size:0.85rem; touch-action:manipulation; flex:1; min-width:120px; text-align:center; }
+
+    /* Code show */
+    .code-show { background:#1e1e2e; color:#cdd6f4; border-radius:10px; padding:14px; font-family:'Courier New',monospace; font-size:0.75rem; line-height:1.6; max-height:220px; overflow-y:auto; margin-top:16px; -webkit-overflow-scrolling:touch; display:none; }
+    .toggle-code-btn { background:#2d2d44; color:#cdd6f4; border:none; padding:8px 18px; border-radius:18px; font-size:0.82rem; cursor:pointer; margin-top:10px; touch-action:manipulation; }
+
+    /* Mobile canvas wrapper */
+    .canvas-wrap { text-align:center; overflow:hidden; }
+    .canvas-wrap canvas { max-width:100%; height:auto; }
+
+    /* Virtual controls overlay (mobile) */
+    .virt-controls { display:none; margin-top:12px; user-select:none; }
+    .virt-dpad { display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .virt-row { display:flex; gap:4px; }
+    .virt-btn {
+      background:rgba(108,99,255,0.85); color:white; border:none; border-radius:10px;
+      font-size:1.4rem; font-weight:900; cursor:pointer; touch-action:manipulation;
+      display:flex; align-items:center; justify-content:center;
+      width:60px; height:60px; box-shadow:0 3px 10px rgba(0,0,0,0.25);
+      transition:background 0.1s; -webkit-tap-highlight-color:transparent;
+    }
+    .virt-btn:active { background:rgba(108,99,255,1); transform:scale(0.93); }
+    .virt-shoot-btn { background:rgba(0,184,148,0.9); border-radius:50%; width:72px; height:72px; font-size:1.6rem; }
+
+    /* FOOTER */
+    footer { background:#2d2d44; color:#aaa; text-align:center; padding:24px 16px; font-size:0.85rem; }
+    footer span { color:#ffe066; }
+
+    /* ===== MEDIA QUERIES ===== */
+    @media(max-width:640px){
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .topics { grid-template-columns:repeat(2,1fr); }
+      .virt-controls { display:flex; justify-content:center; align-items:center; gap:20px; flex-wrap:wrap; padding:8px 0; }
+      .ttt-cell { font-size:2.2rem; min-height:70px; }
+    }
+    @media(min-width:641px){
+      .virt-controls { display:none!important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo" onclick="showView('home')">Rey<span>Codes</span> 🚀</div>
+  <!-- Desktop -->
+  <ul class="nav-links">
+    <li><a onclick="showView('home')">🏠 Home</a></li>
+    <li><a onclick="showView('progress')">🏆 My Progress</a></li>
+    <li><a onclick="showView('games')">🎮 Games</a></li>
+  </ul>
+  <!-- Hamburger -->
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showView('home');closeMenu()">🏠 Home</a>
+  <a onclick="showView('progress');closeMenu()">🏆 My Progress</a>
+  <a onclick="showView('games');closeMenu()">🎮 Games</a>
+</div>
+
+<!-- ===== HOME ===== -->
+<div id="homeView" class="view active">
+  <div class="hero">
+    <div class="mascot">🤖</div>
+    <h1>Learn to Code — It's Fun! 🎉</h1>
+    <p>Pick a topic and start building cool stuff today!</p>
+    <a href="#topics" class="btn-start">▶ Start Learning</a>
+  </div>
+  <h2 class="section-title" id="topics">🌟 Choose a Topic</h2>
+  <p class="section-sub">Tap any topic to begin your coding adventure!</p>
+  <div class="topics">
+    <a class="card" style="--color:#e17055" onclick="openLesson('html')"><div class="icon">🌐</div><h3>HTML</h3><p>Build web pages!</p><span class="badge" style="--color:#e17055">Beginner</span></a>
+    <a class="card" style="--color:#0984e3" onclick="openLesson('css')"><div class="icon">🎨</div><h3>CSS</h3><p>Style your pages!</p><span class="badge" style="--color:#0984e3">Beginner</span></a>
+    <a class="card" style="--color:#fdcb6e" onclick="openLesson('js')"><div class="icon">⚡</div><h3>JavaScript</h3><p>Add interactivity!</p><span class="badge" style="--color:#fdcb6e">Medium</span></a>
+    <a class="card" style="--color:#00b894" onclick="openLesson('python')"><div class="icon">🐍</div><h3>Python</h3><p>Write programs!</p><span class="badge" style="--color:#00b894">Beginner</span></a>
+    <a class="card" style="--color:#a29bfe" onclick="openLesson('scratch')"><div class="icon">🧩</div><h3>Scratch</h3><p>Drag & drop code!</p><span class="badge" style="--color:#a29bfe">Easy</span></a>
+    <a class="card" style="--color:#fd79a8" onclick="openLesson('git')"><div class="icon">🗃️</div><h3>Git</h3><p>Save your code!</p><span class="badge" style="--color:#fd79a8">Medium</span></a>
+  </div>
+</div>
+
+<!-- ===== LESSON ===== -->
+<div id="lessonView" class="view">
+  <div class="lesson-area">
+    <button class="back-btn" onclick="showView('home')">← Back</button>
+    <div style="margin-bottom:16px;">
+      <div style="font-weight:700;color:#6c63ff;font-size:0.9rem;" id="progressLabel">Lesson 1 of 3</div>
+      <div class="prog-wrap"><div class="prog-fill" id="progressFill" style="width:33%"></div></div>
+    </div>
+    <div id="lessonContent"></div>
+  </div>
+</div>
+
+<!-- ===== PROGRESS ===== -->
+<div id="progressView" class="view">
+  <div class="progress-view">
+    <h1>🏆 My Progress</h1>
+    <p class="prog-subtitle">Keep going — every lesson makes you a better coder! 🚀</p>
+    <div class="xp-bar-wrap">
+      <div class="xp-level" id="levelDisplay">Level 1</div>
+      <div class="xp-label" id="levelTitle">🌱 Coding Seedling</div>
+      <div class="xp-outer"><div class="xp-inner" id="xpBar" style="width:0%"></div></div>
+      <div class="xp-text" id="xpText">0 XP</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="s-num" id="statLessons">0</div><div class="s-label">Lessons Done</div></div>
+      <div class="stat-box"><div class="s-num" id="statQuizzes">0</div><div class="s-label">Quizzes Aced ✅</div></div>
+      <div class="stat-box"><div class="s-num" id="statTopics">0</div><div class="s-label">Topics Done</div></div>
+      <div class="stat-box"><div class="s-num" id="statGames">0</div><div class="s-label">Games Played 🎮</div></div>
+    </div>
+    <h2 class="section-title" style="margin-top:0;text-align:left;font-size:1.3rem;margin-bottom:14px;">📚 Topic Progress</h2>
+    <div class="progress-grid" id="progressGrid"></div>
+    <div class="badges-section"><h2>🎖️ Badges</h2><div class="badges-grid" id="badgesGrid"></div></div>
+  </div>
+</div>
+
+<!-- ===== GAMES ===== -->
+<div id="gamesView" class="view">
+  <div class="games-view">
+    <h1>🎮 Game Zone!</h1>
+    <p class="games-subtitle">Play games AND see how they're coded! 🧠</p>
+
+    <!-- Selector -->
+    <div id="gameSelector">
+      <div class="game-cards">
+        <div class="game-card" style="--gc:#e17055" onclick="launchGame('ttt')">
+          <div class="g-icon">❌⭕</div><h3>Tic-Tac-Toe</h3>
+          <p>Classic game! Get 3 in a row! 🎯</p>
+          <button class="play-btn">▶ Play Now</button>
+        </div>
+        <div class="game-card" style="--gc:#0984e3" onclick="launchGame('car')">
+          <div class="g-icon">🚗</div><h3>Car Race</h3>
+          <p>Dodge traffic & survive! 🏁</p>
+          <button class="play-btn">▶ Play Now</button>
+        </div>
+        <div class="game-card" style="--gc:#00b894" onclick="launchGame('bubble')">
+          <div class="g-icon">🫧</div><h3>Bubble Shooter</h3>
+          <p>Match 3 bubbles to pop! 💥</p>
+          <button class="play-btn">▶ Play Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TTT -->
+    <div id="gameTTT" class="game-play-area">
+      <button class="back-btn" onclick="backToGameMenu()">← Back</button>
+      <div class="game-frame">
+        <h2>❌⭕ Tic-Tac-Toe</h2>
+        <div class="game-controls-info">📱 Tap a cell to place your mark | 👥 2 Players or 🤖 vs CPU</div>
+        <div class="mode-btns">
+          <button class="mode-btn" id="btn2p" onclick="setTTTMode('2p')" style="background:#6c63ff;color:white;">👥 2 Players</button>
+          <button class="mode-btn" id="btnCPU" onclick="setTTTMode('cpu')" style="background:white;color:#6c63ff;">🤖 vs CPU</button>
+        </div>
+        <div class="ttt-score">
+          <div style="color:#e17055;">❌ P1<br><span id="scoreX" style="font-size:1.4rem;">0</span></div>
+          <div style="color:#888;">Draw<br><span id="scoreDraw" style="font-size:1.4rem;">0</span></div>
+          <div style="color:#0984e3;">⭕ P2<br><span id="scoreO" style="font-size:1.4rem;">0</span></div>
+        </div>
+        <div class="ttt-status" id="tttStatus">Player ❌'s turn!</div>
+        <div class="ttt-board" id="tttBoard"></div>
+        <button class="ttt-btn" onclick="resetTTT()">🔄 New Game</button>
+        <button class="toggle-code-btn" onclick="toggleCode('codeTTT')">📄 See the Code!</button>
+        <div id="codeTTT" class="code-show">/* === TIC TAC TOE - MINIMAX AI === */
+const board = ['','','','','','','','',''];
+let currentPlayer = 'X';
+
+const winCombos = [
+  [0,1,2],[3,4,5],[6,7,8], // rows
+  [0,3,6],[1,4,7],[2,5,8], // cols
+  [0,4,8],[2,4,6]          // diagonals
+];
+
+function checkWinner(b) {
+  for (let [a,bx,c] of winCombos)
+    if (b[a] && b[a]===b[bx] && b[a]===b[c]) return b[a];
+  return b.every(c=>c) ? 'Draw' : null;
+}
+
+// Minimax AI - tries all moves recursively
+function minimax(b, isMax) {
+  const w = checkWinner(b);
+  if (w==='O') return +10;
+  if (w==='X') return -10;
+  if (b.every(c=>c)) return 0;
+  let best = isMax ? -Infinity : Infinity;
+  for (let i=0; i<9; i++) {
+    if (!b[i]) {
+      b[i] = isMax ? 'O' : 'X';
+      const score = minimax(b, !isMax);
+      b[i] = '';
+      best = isMax ? Math.max(best,score) : Math.min(best,score);
+    }
+  }
+  return best;
+}
+
+function cpuMove() {
+  let best = -Infinity, move = -1;
+  for (let i=0; i<9; i++) {
+    if (!board[i]) {
+      board[i] = 'O';
+      const s = minimax(board, false);
+      board[i] = '';
+      if (s > best) { best=s; move=i; }
+    }
+  }
+  board[move] = 'O';
+}</div>
+      </div>
+    </div>
+
+    <!-- CAR -->
+    <div id="gameCar" class="game-play-area">
+      <button class="back-btn" onclick="backToGameMenu()">← Back</button>
+      <div class="game-frame">
+        <h2>🚗 2D Car Race</h2>
+        <div class="game-controls-info" id="carControlsInfo">⬅️➡️ Arrow Keys / A D to steer | Dodge red cars! | Collect 💰 coins!</div>
+        <div class="canvas-wrap"><canvas id="carCanvas" width="380" height="520"></canvas></div>
+        <!-- Mobile D-Pad -->
+        <div class="virt-controls" id="carVirtControls">
+          <div class="virt-dpad">
+            <div class="virt-row">
+              <button class="virt-btn" id="btnLeft" ontouchstart="vkeys.left=true" ontouchend="vkeys.left=false" onmousedown="vkeys.left=true" onmouseup="vkeys.left=false">◀</button>
+              <button class="virt-btn" id="btnRight" ontouchstart="vkeys.right=true" ontouchend="vkeys.right=false" onmousedown="vkeys.right=true" onmouseup="vkeys.right=false">▶</button>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:10px;">
+          <button onclick="startCarGame()" style="background:#0984e3;color:white;border:none;padding:10px 26px;border-radius:28px;font-size:0.95rem;font-weight:700;cursor:pointer;touch-action:manipulation;">🔄 Restart</button>
+        </div>
+        <button class="toggle-code-btn" onclick="toggleCode('codeCar')">📄 See the Code!</button>
+        <div id="codeCar" class="code-show">/* === 2D CAR GAME ENGINE === */
+
+// Player object
+const player = {
+  x: canvas.width/2 - 20,
+  y: canvas.height - 110,
+  w: 40, h: 70,
+  speed: 5
+};
+
+// Enemy cars array
+let enemies = [];
+let score = 0, gameSpeed = 3;
+
+// Spawn enemy in random lane
+function spawnEnemy() {
+  const lanes = [60, 140, 220, 300];
+  const lane = lanes[Math.floor(Math.random() * lanes.length)];
+  enemies.push({
+    x: lane, y: -80,
+    w: 40, h: 70,
+    spd: gameSpeed + Math.random() * 2,
+    color: `hsl(${Math.random()*40},80%,55%)`
+  });
+}
+
+// AABB Collision detection
+function collides(a, b) {
+  return a.x < b.x+b.w && a.x+a.w > b.x &&
+         a.y < b.y+b.h && a.y+a.h > b.y;
+}
+
+// Game loop
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  drawRoad();
+  movePlayer(); // arrow keys / touch
+  enemies.forEach(e => {
+    e.y += e.spd;
+    if (collides(player, e)) gameOver();
+  });
+  score++;
+  if (score % 400 === 0) gameSpeed += 0.4;
+  requestAnimationFrame(loop);
+}</div>
+      </div>
+    </div>
+
+    <!-- BUBBLE -->
+    <div id="gameBubble" class="game-play-area">
+      <button class="back-btn" onclick="backToGameMenu()">← Back</button>
+      <div class="game-frame">
+        <h2>🫧 Bubble Shooter</h2>
+        <div class="game-controls-info" id="bubbleControlsInfo">🖱️ Move mouse to aim | Click to shoot | Match 3+ to pop! 💥</div>
+        <div class="canvas-wrap"><canvas id="bubbleCanvas" width="380" height="520" style="cursor:crosshair;"></canvas></div>
+        <!-- Mobile shoot button -->
+        <div class="virt-controls" id="bubbleVirtControls" style="justify-content:center;gap:16px;">
+          <button class="virt-btn" id="btnAimLeft" ontouchstart="bubbleAimDir(-1)" onmousedown="bubbleAimDir(-1)">◀</button>
+          <button class="virt-btn virt-shoot-btn" ontouchstart="bubbleShoot()" onmousedown="bubbleShoot()">🫧</button>
+          <button class="virt-btn" id="btnAimRight" ontouchstart="bubbleAimDir(1)" onmousedown="bubbleAimDir(1)">▶</button>
+        </div>
+        <div style="text-align:center;margin-top:10px;">
+          <button onclick="initBubble()" style="background:#00b894;color:white;border:none;padding:10px 26px;border-radius:28px;font-size:0.95rem;font-weight:700;cursor:pointer;touch-action:manipulation;">🔄 Restart</button>
+        </div>
+        <button class="toggle-code-btn" onclick="toggleCode('codeBubble')">📄 See the Code!</button>
+        <div id="codeBubble" class="code-show">/* === BUBBLE SHOOTER CORE === */
+
+const COLORS = ['#e17055','#0984e3','#00b894',
+                 '#fdcb6e','#a29bfe','#fd79a8'];
+const R = 19; // bubble radius
+
+// Hex grid layout
+function getBubbleX(row, col) {
+  return col * R*2 + R + (row%2===0 ? 0 : R) + 10;
+}
+function getBubbleY(row) {
+  return row * R*1.8 + R + 28;
+}
+
+// Shoot bubble at angle toward mouse
+function shoot(angle) {
+  bullet = {
+    x: canvas.width/2,
+    y: canvas.height - 38,
+    dx: Math.cos(angle) * 9,
+    dy: Math.sin(angle) * 9,
+    color: currentColor
+  };
+}
+
+// Flood-fill to find connected matches
+function findMatches(r, c, color, visited=[]) {
+  const key = `${r},${c}`;
+  if (visited.includes(key)) return [];
+  if (!grid[r] || grid[r][c] !== color) return [];
+  visited.push(key);
+  const matches = [{r, c}];
+  for (const [nr, nc] of getNeighbors(r, c))
+    matches.push(...findMatches(nr, nc, color, visited));
+  return matches;
+}
+
+// Pop if 3+ connected same-color bubbles
+function tryPop(row, col) {
+  const matches = findMatches(row, col, grid[row][col]);
+  if (matches.length >= 3) {
+    matches.forEach(({r,c}) => grid[r][c] = null);
+    score += matches.length * 10;
+  }
+}</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Made with Reyansh for young coders | <span>ReyCode 🚀</span> | Learning is fun!</footer>
+
+<script>
+'use strict';
+// ============================================================
+//  HAMBURGER MENU
+// ============================================================
+function toggleMenu(){
+  const h=document.getElementById('hamburger');
+  const m=document.getElementById('mobileMenu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ============================================================
+//  STATE
+// ============================================================
+const state={ xp:0, lessonsCompleted:{}, quizzesCorrect:0, gamesPlayed:0 };
+function saveState(){ try{localStorage.setItem('codekids2',JSON.stringify(state));}catch(e){} }
+function loadState(){ try{ const s=JSON.parse(localStorage.getItem('codekids2')); if(s)Object.assign(state,s); }catch(e){} }
+loadState();
+function addXP(n){ state.xp+=n; saveState(); }
+
+// ============================================================
+//  VIEWS
+// ============================================================
+function showView(name){
+  closeMenu();
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  stopGames();
+  if(name==='home') document.getElementById('homeView').classList.add('active');
+  else if(name==='progress'){ document.getElementById('progressView').classList.add('active'); renderProgress(); }
+  else if(name==='games'){ document.getElementById('gamesView').classList.add('active'); backToGameMenu(); }
+  else if(name==='lesson') document.getElementById('lessonView').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ============================================================
+//  LESSON DATA
+// ============================================================
+const lessons={
+  html:{ title:"🌐 HTML — Build Web Pages!", color:"#e17055",
+    steps:[
+      {heading:"What is HTML?", content:`HTML stands for <strong>HyperText Markup Language</strong>. It's the building block of every website! Think of it as the <em>skeleton</em> of a webpage. 🦴`, code:`<span class="cmt">&lt;!-- A comment --&gt;</span>\n<span class="tag">&lt;html&gt;</span>\n  <span class="tag">&lt;head&gt;</span>\n    <span class="tag">&lt;title&gt;</span>My Page<span class="tag">&lt;/title&gt;</span>\n  <span class="tag">&lt;/head&gt;</span>\n  <span class="tag">&lt;body&gt;</span>\n    <span class="tag">&lt;h1&gt;</span>Hello World! 👋<span class="tag">&lt;/h1&gt;</span>\n  <span class="tag">&lt;/body&gt;</span>\n<span class="tag">&lt;/html&gt;</span>`, tryCode:`<h1>Hello World! 👋</h1>\n<p>I am learning HTML!</p>`, quiz:{q:"What does HTML stand for?",opts:["HyperText Markup Language","High Tech Modern Language","Home Tool Making Language","HyperText Modern Layout"],ans:0}},
+      {heading:"HTML Tags", content:`HTML uses <strong>tags</strong> to tell the browser what to show. Tags come in pairs — an opening and closing tag. Like a sandwich! 🥪`, code:`<span class="tag">&lt;h1&gt;</span>Big Heading<span class="tag">&lt;/h1&gt;</span>\n<span class="tag">&lt;p&gt;</span>Paragraph text.<span class="tag">&lt;/p&gt;</span>\n<span class="tag">&lt;strong&gt;</span>Bold<span class="tag">&lt;/strong&gt;</span>\n<span class="tag">&lt;em&gt;</span>Italic<span class="tag">&lt;/em&gt;</span>`, tryCode:`<h1>My Pet 🐶</h1>\n<p>I love <strong>dogs</strong> because they're <em>loyal</em>!</p>`, quiz:{q:"Which tag makes the BIGGEST heading?",opts:["<h6>","<h3>","<h1>","<big>"],ans:2}},
+      {heading:"Links & Images", content:`Add <strong>links</strong> with the <code>&lt;a&gt;</code> tag and <strong>images</strong> with <code>&lt;img&gt;</code>!`, code:`<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="val">"https://google.com"</span><span class="tag">&gt;</span>Click me!<span class="tag">&lt;/a&gt;</span>\n<span class="tag">&lt;img</span> <span class="attr">src=</span><span class="val">"cat.jpg"</span> <span class="attr">alt=</span><span class="val">"Cat"</span><span class="tag">&gt;</span>`, tryCode:`<a href="https://www.google.com" target="_blank">Google 🔍</a><br><br>\n<img src="https://placekitten.com/200/150" alt="Kitten" width="200">`, quiz:{q:"Which attribute points an image to its file?",opts:["alt","href","src","link"],ans:2}}
+    ]},
+  css:{ title:"🎨 CSS — Style Your Pages!", color:"#0984e3",
+    steps:[
+      {heading:"What is CSS?", content:`CSS stands for <strong>Cascading Style Sheets</strong>. It adds colors, fonts, and layouts to HTML. Think of it as the <em>clothes</em> your website wears! 👗`, code:`<span class="tag">body</span> {\n  <span class="attr">background</span>: <span class="val">#ffeaa7</span>;\n}\n<span class="tag">h1</span> {\n  <span class="attr">color</span>: <span class="val">#6c63ff</span>;\n  <span class="attr">font-size</span>: <span class="val">36px</span>;\n}`, tryCode:`<style>\n  h1{color:purple;}\n  p{color:green;background:lightyellow;padding:10px;}\n</style>\n<h1>Styled! 🎨</h1>\n<p>This paragraph has style!</p>`, quiz:{q:"What does CSS stand for?",opts:["Cool Style Sheets","Cascading Style Sheets","Colorful Site System","Computer Style Syntax"],ans:1}},
+      {heading:"Colors & Backgrounds", content:`Use <strong>color names</strong>, <strong>hex codes</strong> (#ff0000), or <strong>RGB</strong> values to color things! 🌈`, code:`<span class="tag">.box</span> {\n  <span class="attr">background</span>: <span class="val">#a29bfe</span>;\n  <span class="attr">color</span>: <span class="val">white</span>;\n  <span class="attr">padding</span>: <span class="val">20px</span>;\n  <span class="attr">border-radius</span>: <span class="val">12px</span>;\n}`, tryCode:`<style>.box{background:coral;color:white;padding:20px;border-radius:12px;width:200px;text-align:center;}</style>\n<div class="box">🌟 Styled Box!</div>`, quiz:{q:"Which is a valid CSS color?",opts:["color:super-blue","#ff6600","fontcolor=red","colr:green"],ans:1}},
+      {heading:"Fonts & Text", content:`Change font style, size, weight, and more! Make your page look pro or playful! ✏️`, code:`<span class="tag">h1</span> {\n  <span class="attr">font-size</span>: <span class="val">48px</span>;\n  <span class="attr">font-weight</span>: <span class="val">bold</span>;\n  <span class="attr">text-align</span>: <span class="val">center</span>;\n  <span class="attr">text-transform</span>: <span class="val">uppercase</span>;\n}`, tryCode:`<style>\n  h1{font-size:38px;color:#e17055;text-align:center;text-transform:uppercase;letter-spacing:4px;}\n</style>\n<h1>awesome!</h1>`, quiz:{q:"Which CSS makes text BOLD?",opts:["text-style:bold","font-weight:bold","text-weight:heavy","bold:true"],ans:1}}
+    ]},
+  js:{ title:"⚡ JavaScript — Add Interactivity!", color:"#fdcb6e",
+    steps:[
+      {heading:"What is JavaScript?", content:`JavaScript is the <strong>brain</strong> of a website! It makes things happen — buttons, games, animations! 🧠`, code:`<span class="cmt">// Variables</span>\n<span class="kw">let</span> name = <span class="str">"Alex"</span>;\n<span class="kw">let</span> age = <span class="val">10</span>;\nconsole.<span class="kw">log</span>(<span class="str">"Hi "</span> + name);`, tryCode:`<button onclick="greet()">Click Me! 👋</button>\n<p id="out"></p>\n<script>\nfunction greet(){\n  document.getElementById('out').innerText='Hello! 🎉';\n}\n<\/script>`, quiz:{q:"What does console.log() do?",opts:["Makes a button","Prints to console","Saves a file","Makes a popup"],ans:1}},
+      {heading:"Variables & Data", content:`Variables are <strong>boxes</strong> that store information. Use <code>let</code>, <code>const</code>, or <code>var</code>! 📦`, code:`<span class="kw">let</span> score = <span class="val">0</span>;   <span class="cmt">// number</span>\n<span class="kw">let</span> name = <span class="str">"Sam"</span>; <span class="cmt">// text</span>\n<span class="kw">const</span> PI = <span class="val">3.14</span>;  <span class="cmt">// can't change</span>`, tryCode:`<p id="msg">Score: 0</p>\n<button onclick="add()">+1 🏆</button>\n<script>\nlet s=0;\nfunction add(){s++;document.getElementById('msg').innerText='Score: '+s;}\n<\/script>`, quiz:{q:"Which can NOT be changed?",opts:["let","var","const","all"],ans:2}},
+      {heading:"If Statements & Loops", content:`<strong>If statements</strong> make decisions. <strong>Loops</strong> repeat code! 🔄`, code:`<span class="kw">if</span> (age >= <span class="val">10</span>) {\n  console.<span class="kw">log</span>(<span class="str">"Cool! ✅"</span>);\n}\n<span class="kw">for</span>(<span class="kw">let</span> i=<span class="val">0</span>; i<<span class="val">5</span>; i++){\n  console.<span class="kw">log</span>(i);\n}`, tryCode:`<div id="s"></div>\n<button onclick="go()">⭐ Stars!</button>\n<script>\nfunction go(){\n  let h='';\n  for(let i=0;i<5;i++) h+='⭐ ';\n  document.getElementById('s').innerHTML=h;\n}\n<\/script>`, quiz:{q:"What does a for loop do?",opts:["Makes decisions","Repeats code","Stores data","Changes color"],ans:1}}
+    ]},
+  python:{ title:"🐍 Python — Powerful & Simple!", color:"#00b894",
+    steps:[
+      {heading:"What is Python?", content:`Python is one of the world's most popular languages! Used for AI, games, robots, websites! Easy to read. 🐍`, code:`<span class="cmt"># Comment</span>\n<span class="kw">print</span>(<span class="str">"Hello World! 🌍"</span>)\nname = <span class="str">"Alex"</span>\n<span class="kw">print</span>(<span class="str">"Hi"</span>, name)`, tryCode:`<div style="background:#1e1e2e;color:#a6e3a1;padding:14px;border-radius:8px;font-family:monospace;">\n  <b style="color:#cba6f7;">print</b>(<span style="color:#fab387;">"Hello World!"</span>)<br>\n  &gt;&gt;&gt; Hello World! 🌍\n</div>`, quiz:{q:"How do you print in Python?",opts:["echo()","console.log()","print()","write()"],ans:2}},
+      {heading:"If Statements", content:`Python uses <strong>indentation</strong> instead of {}. Use <code>if</code>, <code>elif</code>, <code>else</code> to make decisions! 🤔`, code:`score = <span class="val">85</span>\n<span class="kw">if</span> score >= <span class="val">90</span>:\n    <span class="kw">print</span>(<span class="str">"Amazing! 🌟"</span>)\n<span class="kw">elif</span> score >= <span class="val">70</span>:\n    <span class="kw">print</span>(<span class="str">"Good! 👍"</span>)\n<span class="kw">else</span>:\n    <span class="kw">print</span>(<span class="str">"Try harder! 💪"</span>)`, tryCode:`<div style="background:#1e1e2e;color:#cdd6f4;padding:14px;border-radius:8px;font-family:monospace;">score = 85<br><span style="color:#cba6f7;">elif</span> score >= 70:<br>&nbsp;&nbsp;<span style="color:#cba6f7;">print</span>(<span style="color:#a6e3a1;">"Good job!"</span>)<br><br><span style="color:#6c7086;">&gt;&gt;&gt; Good job! 👍</span></div>`, quiz:{q:"Second condition in Python?",opts:["else if","elseif","elif","secondary"],ans:2}},
+      {heading:"Loops & Lists", content:`<strong>Lists</strong> store many items. <strong>For loops</strong> go through each item! 📋`, code:`fruits = [<span class="str">"🍎"</span>, <span class="str">"🍌"</span>, <span class="str">"🍓"</span>]\n<span class="kw">for</span> fruit <span class="kw">in</span> fruits:\n    <span class="kw">print</span>(fruit)\n<span class="kw">for</span> i <span class="kw">in</span> range(<span class="val">1</span>,<span class="val">6</span>):\n    <span class="kw">print</span>(i)`, tryCode:`<div style="background:#1e1e2e;color:#cdd6f4;padding:14px;border-radius:8px;font-family:monospace;">fruits = [<span style="color:#a6e3a1;">"🍎"</span>, <span style="color:#a6e3a1;">"🍌"</span>, <span style="color:#a6e3a1;">"🍓"</span>]<br><span style="color:#cba6f7;">for</span> f <span style="color:#cba6f7;">in</span> fruits:<br>&nbsp;&nbsp;<span style="color:#cba6f7;">print</span>(f)<br><br><span style="color:#6c7086;">&gt;&gt;&gt; 🍎 🍌 🍓</span></div>`, quiz:{q:"How to create a list in Python?",opts:["(a,b)","[a,b]","{a,b}","<a,b>"],ans:1}}
+    ]},
+  scratch:{ title:"🧩 Scratch Concepts!", color:"#a29bfe",
+    steps:[
+      {heading:"What is Scratch?", content:`Scratch lets you <strong>drag and snap colorful blocks</strong> to make games and stories — no typing needed! 🎮`, code:`<span class="kw">WHEN</span> 🚩 clicked:\n  <span class="kw">say</span> <span class="str">"Hello!"</span> for <span class="val">2</span> secs\n  <span class="kw">move</span> <span class="val">10</span> steps`, tryCode:`<div style="text-align:center;padding:18px;background:#4d97ff;color:white;border-radius:12px;">\n<h2>🧩 Scratch Blocks</h2>\n<p>🚩 When green flag clicked</p>\n<p>💬 Say "Hello World!"</p>\n<p>➡️ Move 10 steps</p></div>`, quiz:{q:"The GREEN FLAG in Scratch does what?",opts:["Stops program","Starts program","Saves project","Deletes sprite"],ans:1}},
+      {heading:"Sprites & Backdrops", content:`Characters are <strong>Sprites</strong>. Backgrounds are <strong>Backdrops</strong>. Pick from hundreds or draw your own! 🎭`, code:`<span class="kw">WHEN</span> <span class="str">sprite clicked</span>:\n  <span class="kw">play sound</span> <span class="str">"Meow"</span>\n  <span class="kw">switch costume</span> <span class="str">"happy"</span>`, tryCode:`<div style="text-align:center;padding:18px;">\n<div style="font-size:70px">🐱</div>\n<p>Click the cat → it meows! 🔊</p></div>`, quiz:{q:"A character in Scratch is called?",opts:["Actor","Sprite","Player","Avatar"],ans:1}},
+      {heading:"Loops in Scratch", content:`<strong>Repeat blocks</strong> loop code. <strong>If-then blocks</strong> make decisions — just like real coding! 🔄`, code:`<span class="kw">repeat</span> <span class="val">10</span>:\n  <span class="kw">move</span> <span class="val">10</span> steps\n  <span class="kw">turn</span> <span class="val">36</span> degrees\n<span class="kw">if</span> <span class="str">touching edge</span>:\n  <span class="kw">bounce</span>`, tryCode:`<div style="text-align:center;padding:18px;">\n<div style="background:#ff8c1a;color:white;padding:12px;border-radius:10px;display:inline-block;text-align:left;">\n🔄 repeat 36<br>&nbsp;&nbsp;➡️ move 10 steps<br>&nbsp;&nbsp;↩️ turn 10 degrees<br>end\n</div></div>`, quiz:{q:"REPEAT block in Scratch?",opts:["Stops sprite","Runs code multiple times","Changes backdrop","Adds sprite"],ans:1}}
+    ]},
+  git:{ title:"🗃️ Git Basics!", color:"#fd79a8",
+    steps:[
+      {heading:"What is Git?", content:`Git saves <strong>snapshots</strong> of your code over time — like an undo button for your whole project! 💾`, code:`<span class="cmt"># Check version</span>\ngit --version\n<span class="cmt"># Start a new project</span>\ngit init`, tryCode:`<div style="background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:10px;font-family:monospace;">\n<p style="color:#a6e3a1;">$ git init</p>\n<p style="color:#cba6f7;">Initialized empty Git repo ✅</p></div>`, quiz:{q:"Which command starts a Git repo?",opts:["git start","git create","git init","git new"],ans:2}},
+      {heading:"Add & Commit", content:`<strong>Add</strong> stages files. <strong>Commit</strong> saves the snapshot with a message! 📸`, code:`<span class="cmt"># Stage all files</span>\ngit add .\n<span class="cmt"># Save with message</span>\ngit commit -m <span class="str">"My first commit! 🎉"</span>`, tryCode:`<div style="background:#1e1e2e;color:#cdd6f4;padding:16px;border-radius:10px;font-family:monospace;">\n<p style="color:#a6e3a1;">$ git add .</p>\n<p style="color:#a6e3a1;">$ git commit -m "Add homepage"</p>\n<p style="color:#cba6f7;">1 file changed ✅</p></div>`, quiz:{q:"What does git commit do?",opts:["Deletes files","Uploads to internet","Saves a snapshot","Downloads code"],ans:2}},
+      {heading:"GitHub!", content:`<strong>GitHub</strong> stores your Git projects online — like Google Drive for code! 🌍`, code:`git remote add origin <span class="str">https://github.com/you/proj.git</span>\ngit push -u origin main\ngit pull`, tryCode:`<div style="text-align:center;padding:18px;">\n<div style="font-size:55px;">🐙</div>\n<h3 style="color:#6c63ff;">GitHub = home for your code!</h3>\n<p>git push → upload ⬆️</p>\n<p>git pull → download ⬇️</p></div>`, quiz:{q:"What does git push do?",opts:["Delete project","Download code","Upload to GitHub","Create file"],ans:2}}
+    ]}
+};
+
+// ============================================================
+//  LESSON RENDERER
+// ============================================================
+let currentLesson=null, currentStep=0, quizAnswered=false;
+
+function openLesson(key){
+  currentLesson=key; currentStep=0;
+  if(!state.lessonsCompleted[key]) state.lessonsCompleted[key]=0;
+  showView('lesson');
+  renderStep();
+}
+
+function renderStep(){
+  const lesson=lessons[currentLesson];
+  const step=lesson.steps[currentStep];
+  const total=lesson.steps.length;
+  quizAnswered=false;
+  document.getElementById('progressLabel').textContent=`Lesson ${currentStep+1} of ${total}`;
+  document.getElementById('progressFill').style.width=`${((currentStep+1)/total)*100}%`;
+  const nav=lesson.steps.map((s,i)=>`<button class="step-btn ${i===currentStep?'active':''}" onclick="goStep(${i})">${i+1}. ${s.heading}</button>`).join('');
+  document.getElementById('lessonContent').innerHTML=`
+    <div class="lesson-header">${lesson.title}</div>
+    <div class="lesson-body">
+      <h2>${step.heading}</h2>
+      <p>${step.content}</p>
+      <div class="code-box">${step.code}</div>
+      <div class="try-it">
+        <h3>✏️ Try It!</h3>
+        <textarea id="tryEditor">${step.tryCode}</textarea><br>
+        <button class="run-btn" onclick="runCode()">▶ Run!</button>
+        <div class="output-frame"><iframe id="outputFrame"></iframe></div>
+      </div>
+      <div class="quiz-box">
+        <h3>🧠 Quiz: ${step.quiz.q}</h3>
+        <div class="quiz-options">
+          ${step.quiz.opts.map((o,i)=>`<button onclick="checkQuiz(this,${i},${step.quiz.ans})">${o}</button>`).join('')}
+        </div>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+      <div class="steps">${nav}</div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        ${currentStep>0?`<button class="step-btn" onclick="goStep(${currentStep-1})">← Prev</button>`:''}
+        ${currentStep<total-1?`<button class="step-btn active" onclick="goStep(${currentStep+1})">Next →</button>`:`<div style="background:linear-gradient(135deg,#6c63ff,#48c9b0);color:white;padding:12px 20px;border-radius:28px;font-weight:800;font-size:0.95rem;">🎉 Topic Complete!</div>`}
+      </div>
+    </div>`;
+}
+
+function goStep(i){
+  currentStep=i;
+  if(i>(state.lessonsCompleted[currentLesson]||0)){state.lessonsCompleted[currentLesson]=i;addXP(15);}
+  renderStep();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function runCode(){
+  const code=document.getElementById('tryEditor').value;
+  const f=document.getElementById('outputFrame');
+  const d=f.contentDocument||f.contentWindow.document;
+  d.open();d.write(code);d.close();
+}
+function checkQuiz(btn,chosen,correct){
+  if(quizAnswered)return; quizAnswered=true;
+  const btns=btn.parentElement.querySelectorAll('button');
+  btns[correct].classList.add('correct');
+  if(chosen!==correct){btn.classList.add('wrong');document.getElementById('quizResult').innerHTML='❌ Not quite! Green = correct.';document.getElementById('quizResult').style.color='#dc3545';}
+  else{document.getElementById('quizResult').innerHTML='✅ Correct! 🎉';document.getElementById('quizResult').style.color='#28a745';state.quizzesCorrect++;addXP(20);saveState();}
+}
+
+// ============================================================
+//  PROGRESS
+// ============================================================
+const levelTitles=[[0,'🌱 Coding Seedling'],[100,'🌿 Code Explorer'],[250,'⚡ JS Jedi'],[500,'🚀 Full Stack Kid'],[1000,'🏆 Code Master']];
+function renderProgress(){
+  let lv=1,title=levelTitles[0][1],nextXP=100,prevXP=0;
+  for(let idx=0;idx<levelTitles.length;idx++){if(state.xp>=levelTitles[idx][0]){lv=idx+1;title=levelTitles[idx][1];prevXP=levelTitles[idx][0];nextXP=(levelTitles[idx+1]||[state.xp+1])[0];}}
+  const pct=Math.min(100,Math.round(((state.xp-prevXP)/(nextXP-prevXP))*100))||0;
+  document.getElementById('levelDisplay').textContent=`Level ${lv}`;
+  document.getElementById('levelTitle').textContent=title;
+  document.getElementById('xpBar').style.width=pct+'%';
+  document.getElementById('xpText').textContent=`${state.xp} XP total`;
+  let tl=0; for(const k in state.lessonsCompleted) tl+=(state.lessonsCompleted[k]||0)+1;
+  const topicsDone=Object.keys(state.lessonsCompleted).filter(k=>(state.lessonsCompleted[k]||0)>=lessons[k].steps.length-1).length;
+  document.getElementById('statLessons').textContent=tl;
+  document.getElementById('statQuizzes').textContent=state.quizzesCorrect;
+  document.getElementById('statTopics').textContent=topicsDone;
+  document.getElementById('statGames').textContent=state.gamesPlayed||0;
+  const tColors={html:'#e17055',css:'#0984e3',js:'#fdcb6e',python:'#00b894',scratch:'#a29bfe',git:'#fd79a8'};
+  const tIcons={html:'🌐',css:'🎨',js:'⚡',python:'🐍',scratch:'🧩',git:'🗃️'};
+  document.getElementById('progressGrid').innerHTML=Object.keys(lessons).map(key=>{
+    const done=Math.min((state.lessonsCompleted[key]||0)+1,lessons[key].steps.length);
+    const total=lessons[key].steps.length;
+    return `<div class="progress-card" style="--color:${tColors[key]}">
+      <h3>${tIcons[key]} ${lessons[key].title.split('—')[0].trim()}</h3>
+      <div class="pc-bar-wrap"><div class="pc-bar-fill" style="width:${(done/total)*100}%"></div></div>
+      <div class="pc-txt">${done}/${total} ${done>=total?'✅':''}</div>
+      <button onclick="openLesson('${key}')" style="margin-top:8px;background:${tColors[key]};color:white;border:none;padding:6px 14px;border-radius:18px;cursor:pointer;font-size:0.82rem;font-weight:700;touch-action:manipulation;">${done>=total?'🔁 Review':'▶ Continue'}</button>
+    </div>`;
+  }).join('');
+  const badges=[
+    {icon:'🌟',name:'First Lesson',earned:Object.keys(state.lessonsCompleted).length>0},
+    {icon:'🧠',name:'Quiz Ace',earned:state.quizzesCorrect>=1},
+    {icon:'🌐',name:'HTML Hero',earned:(state.lessonsCompleted.html||0)>=2},
+    {icon:'🎨',name:'CSS Wizard',earned:(state.lessonsCompleted.css||0)>=2},
+    {icon:'⚡',name:'JS Legend',earned:(state.lessonsCompleted.js||0)>=2},
+    {icon:'🐍',name:'Python Pro',earned:(state.lessonsCompleted.python||0)>=2},
+    {icon:'🎮',name:'Gamer',earned:(state.gamesPlayed||0)>=1},
+    {icon:'🏆',name:'Code Master',earned:state.xp>=200},
+    {icon:'🔥',name:'On Fire!',earned:state.quizzesCorrect>=5},
+    {icon:'🚀',name:'Rocket Kid',earned:state.xp>=500}
+  ];
+  document.getElementById('badgesGrid').innerHTML=badges.map(b=>`<div class="badge-item ${b.earned?'earned':''}"><div class="b-icon">${b.icon}</div><div class="b-name">${b.name}</div></div>`).join('');
+}
+
+// ============================================================
+//  GAMES
+// ============================================================
+function isMobile(){ return window.innerWidth<=640; }
+
+function launchGame(name){
+  document.getElementById('gameSelector').style.display='none';
+  document.querySelectorAll('.game-play-area').forEach(g=>g.classList.remove('active'));
+  if(name==='ttt'){document.getElementById('gameTTT').classList.add('active');initTTT();}
+  else if(name==='car'){document.getElementById('gameCar').classList.add('active');startCarGame();}
+  else if(name==='bubble'){document.getElementById('gameBubble').classList.add('active');initBubble();}
+  state.gamesPlayed=(state.gamesPlayed||0)+1; addXP(10); saveState();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToGameMenu(){
+  stopGames();
+  document.getElementById('gameSelector').style.display='block';
+  document.querySelectorAll('.game-play-area').forEach(g=>g.classList.remove('active'));
+}
+function stopGames(){
+  if(carAnimId){cancelAnimationFrame(carAnimId);carAnimId=null;}
+  if(bubbleAnimId){cancelAnimationFrame(bubbleAnimId);bubbleAnimId=null;}
+}
+function toggleCode(id){const el=document.getElementById(id);el.style.display=el.style.display==='none'||!el.style.display?'block':'none';}
+
+// ============================================================
+//  TIC TAC TOE
+// ============================================================
+let tttBoard,tttTurn,tttScores,tttMode,tttGameOver;
+function initTTT(){
+  tttBoard=['','','','','','','','',''];
+  tttTurn='X'; tttGameOver=false;
+  if(!tttScores) tttScores={X:0,O:0,D:0};
+  tttMode='cpu';
+  renderTTT();
+  document.getElementById('tttStatus').textContent="Player ❌'s turn!";
+  updateTTTScores();
+}
+function setTTTMode(m){
+  tttMode=m;
+  document.getElementById('btn2p').style.background=m==='2p'?'#6c63ff':'white';
+  document.getElementById('btn2p').style.color=m==='2p'?'white':'#6c63ff';
+  document.getElementById('btnCPU').style.background=m==='cpu'?'#6c63ff':'white';
+  document.getElementById('btnCPU').style.color=m==='cpu'?'white':'#6c63ff';
+  resetTTT();
+}
+function resetTTT(){
+  tttBoard=['','','','','','','','',''];
+  tttTurn='X'; tttGameOver=false;
+  renderTTT();
+  document.getElementById('tttStatus').textContent="Player ❌'s turn!";
+}
+function updateTTTScores(){
+  document.getElementById('scoreX').textContent=tttScores.X;
+  document.getElementById('scoreO').textContent=tttScores.O;
+  document.getElementById('scoreDraw').textContent=tttScores.D;
+}
+function renderTTT(){
+  const board=document.getElementById('tttBoard');
+  board.innerHTML='';
+  tttBoard.forEach((cell,i)=>{
+    const d=document.createElement('div');
+    d.className='ttt-cell'+(cell?' '+cell.toLowerCase():'');
+    d.textContent=cell==='X'?'❌':cell==='O'?'⭕':'';
+    d.onclick=()=>tttClick(i);
+    board.appendChild(d);
+  });
+}
+function tttClick(i){
+  if(tttBoard[i]||tttGameOver)return;
+  tttBoard[i]=tttTurn; renderTTT();
+  const r=tttCheck();
+  if(r){handleTTTResult(r);return;}
+  tttTurn=tttTurn==='X'?'O':'X';
+  document.getElementById('tttStatus').textContent=`Player ${tttTurn==='X'?'❌':'⭕'}'s turn!`;
+  if(tttMode==='cpu'&&tttTurn==='O'&&!tttGameOver) setTimeout(cpuMove,450);
+}
+function cpuMove(){
+  let best=-Infinity,move=-1;
+  for(let i=0;i<9;i++){
+    if(!tttBoard[i]){
+      tttBoard[i]='O';
+      const s=minimax(tttBoard,false);
+      tttBoard[i]='';
+      if(s>best){best=s;move=i;}
+    }
+  }
+  if(move>=0){tttBoard[move]='O';renderTTT();const r=tttCheck();if(r){handleTTTResult(r);return;}tttTurn='X';document.getElementById('tttStatus').textContent="Player ❌'s turn!";}
+}
+function minimax(b,isMax){
+  const w=tttCheckB(b);
+  if(w==='O')return 10; if(w==='X')return -10; if(b.every(c=>c))return 0;
+  let best=isMax?-Infinity:Infinity;
+  for(let i=0;i<9;i++){if(!b[i]){b[i]=isMax?'O':'X';const s=minimax(b,!isMax);b[i]='';best=isMax?Math.max(best,s):Math.min(best,s);}}
+  return best;
+}
+function tttCheckB(b){
+  const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(const[a,bx,c]of W)if(b[a]&&b[a]===b[bx]&&b[a]===b[c])return b[a]; return null;
+}
+function tttCheck(){
+  const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  for(const combo of W){const[a,bx,c]=combo;if(tttBoard[a]&&tttBoard[a]===tttBoard[bx]&&tttBoard[a]===tttBoard[c])return{winner:tttBoard[a],combo};}
+  if(tttBoard.every(c=>c))return{winner:'Draw'}; return null;
+}
+function handleTTTResult(r){
+  tttGameOver=true;
+  if(r.winner==='Draw'){document.getElementById('tttStatus').textContent="It's a Draw! 🤝";tttScores.D++;}
+  else{document.getElementById('tttStatus').textContent=`${r.winner==='X'?'❌ Player 1':'⭕ Player 2'} Wins! 🎉`;if(r.combo)r.combo.forEach(i=>document.querySelectorAll('.ttt-cell')[i].classList.add('win'));tttScores[r.winner]++;addXP(25);saveState();}
+  updateTTTScores();
+}
+
+// ============================================================
+//  CAR GAME
+// ============================================================
+let carAnimId=null;
+const vkeys={left:false,right:false};
+
+function startCarGame(){
+  if(carAnimId)cancelAnimationFrame(carAnimId);
+  const canvas=document.getElementById('carCanvas');
+  if(!canvas)return;
+
+  // Responsive canvas size
+  const maxW=Math.min(380,window.innerWidth-28);
+  canvas.width=maxW; canvas.height=Math.round(maxW*1.37);
+
+  // Update mobile hint
+  if(isMobile()){
+    document.getElementById('carControlsInfo').textContent='Use ◀ ▶ buttons below to steer! Dodge red cars! 🚗';
+    document.getElementById('carVirtControls').style.display='flex';
+  }
+
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const ROAD_LEFT=Math.round(W*0.09), ROAD_W=Math.round(W*0.82);
+  const LANES=[0.16,0.37,0.58,0.78].map(r=>Math.round(W*r));
+  let roadY=0,gameSpeed=3,score=0,frame=0,alive=true;
+  const PW=Math.round(W*0.11), PH=Math.round(W*0.185);
+  const player={x:W/2-PW/2,y:H-PH-20,w:PW,h:PH,speed:Math.round(W*0.014)};
+  let enemies=[],coins=[];
+  let keys={};
+
+  function spawnEnemy(){
+    const lane=LANES[Math.floor(Math.random()*LANES.length)];
+    enemies.push({x:lane-PW/2,y:-PH,w:PW,h:PH,color:`hsl(${Math.random()*40},80%,55%)`,spd:gameSpeed+Math.random()*2});
+  }
+  function spawnCoin(){
+    const lane=LANES[Math.floor(Math.random()*LANES.length)];
+    coins.push({x:lane,y:-20,r:Math.round(W*0.033)});
+  }
+  function collides(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+
+  function drawRoad(){
+    ctx.fillStyle='#2a4a1a'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#3a3a5c'; ctx.fillRect(ROAD_LEFT,0,ROAD_W,H);
+    ctx.fillStyle='rgba(255,100,100,0.8)';
+    for(let y=(roadY%40)-40;y<H;y+=40){ctx.fillRect(ROAD_LEFT,y,7,18);ctx.fillRect(ROAD_LEFT+ROAD_W-7,y,7,18);}
+    ctx.fillStyle='rgba(255,255,255,0.35)';
+    for(const lx of [Math.round(W*0.28),Math.round(W*0.49),Math.round(W*0.7)]){
+      for(let y=(roadY%55)-55;y<H;y+=55) ctx.fillRect(lx,y,3,30);
+    }
+  }
+  function drawCar(x,y,w,h,col){
+    ctx.fillStyle=col; ctx.beginPath(); ctx.roundRect(x+w*0.1,y,w*0.8,h,w*0.18); ctx.fill();
+    ctx.fillStyle='rgba(100,200,255,0.7)'; ctx.fillRect(x+w*0.18,y+h*0.08,w*0.64,h*0.26);
+    ctx.fillStyle='rgba(100,200,255,0.5)'; ctx.fillRect(x+w*0.18,y+h*0.6,w*0.64,h*0.14);
+    ctx.fillStyle='#111';
+    [[x+w*0.08,y+h*0.12],[x+w-w*0.08,y+h*0.12],[x+w*0.08,y+h-h*0.12],[x+w-w*0.08,y+h-h*0.12]].forEach(([wx,wy])=>{ctx.beginPath();ctx.ellipse(wx,wy,w*0.1,h*0.09,0,0,Math.PI*2);ctx.fill();});
+    ctx.fillStyle='#ffe066';
+    ctx.fillRect(x+w*0.16,y+2,w*0.22,4); ctx.fillRect(x+w*0.62,y+2,w*0.22,4);
+  }
+  function drawHUD(){
+    ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(0,0,W,38);
+    ctx.fillStyle='white'; ctx.font=`bold ${Math.round(W*0.044)}px Segoe UI`;
+    ctx.fillText(`Score: ${score}`,10,26); ctx.fillText(`Spd: ${gameSpeed.toFixed(1)}`,W-80,26);
+  }
+  function gameOver(){
+    alive=false;
+    ctx.fillStyle='rgba(0,0,0,0.76)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ff6b6b'; ctx.font=`bold ${Math.round(W*0.09)}px Segoe UI`; ctx.textAlign='center';
+    ctx.fillText('💥 GAME OVER',W/2,H/2-24);
+    ctx.fillStyle='white'; ctx.font=`${Math.round(W*0.065)}px Segoe UI`;
+    ctx.fillText(`Score: ${score}`,W/2,H/2+18);
+    ctx.font=`${Math.round(W*0.04)}px Segoe UI`; ctx.fillStyle='#aaa';
+    ctx.fillText('Tap Restart to play again',W/2,H/2+52); ctx.textAlign='left';
+    addXP(Math.floor(score/10)); saveState();
+  }
+  const kd=e=>{keys[e.key]=true;['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&e.preventDefault();};
+  const ku=e=>{keys[e.key]=false;};
+  document.addEventListener('keydown',kd); document.addEventListener('keyup',ku);
+
+  // Touch swipe on canvas
+  let touchStartX=null;
+  canvas.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
+  canvas.addEventListener('touchmove',e=>{
+    if(touchStartX===null)return;
+    const dx=e.touches[0].clientX-touchStartX;
+    vkeys.left=dx<-10; vkeys.right=dx>10;
+  },{passive:true});
+  canvas.addEventListener('touchend',()=>{vkeys.left=false;vkeys.right=false;touchStartX=null;},{passive:true});
+
+  function loop(){
+    if(!alive)return;
+    frame++; roadY=(roadY+gameSpeed)%55;
+    if(frame%80===0)spawnEnemy();
+    if(frame%120===0)spawnCoin();
+    if(frame%320===0&&gameSpeed<12)gameSpeed+=0.35;
+    score++;
+    // Move
+    if((keys['ArrowLeft']||keys['a']||keys['A']||vkeys.left)&&player.x>ROAD_LEFT+4) player.x-=player.speed;
+    if((keys['ArrowRight']||keys['d']||keys['D']||vkeys.right)&&player.x<ROAD_LEFT+ROAD_W-player.w-4) player.x+=player.speed;
+    // Enemies
+    enemies=enemies.filter(e=>e.y<H+100);
+    for(const e of enemies){e.y+=e.spd;if(collides(player,e)){gameOver();cancelAnimationFrame(carAnimId);document.removeEventListener('keydown',kd);document.removeEventListener('keyup',ku);return;}}
+    // Coins
+    coins=coins.filter(c=>c.y<H+50);
+    coins.forEach(c=>{c.y+=gameSpeed;if(player.x<c.x+c.r&&player.x+player.w>c.x-c.r&&player.y<c.y+c.r&&player.y+player.h>c.y-c.r){score+=10;c.y=H+999;}});
+    drawRoad();
+    coins.forEach(c=>{ctx.fillStyle='#ffe066';ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a07000';ctx.font=`bold ${c.r}px sans-serif`;ctx.textAlign='center';ctx.fillText('$',c.x,c.y+c.r*0.35);ctx.textAlign='left';});
+    enemies.forEach(e=>drawCar(e.x,e.y,e.w,e.h,e.color));
+    drawCar(player.x,player.y,player.w,player.h,'#48c9b0');
+    drawHUD();
+    carAnimId=requestAnimationFrame(loop);
+  }
+  carAnimId=requestAnimationFrame(loop);
+}
+
+// ============================================================
+//  BUBBLE SHOOTER
+// ============================================================
+let bubbleAnimId=null;
+let bubbleMouseX=190, bubbleAngleOffset=0;
+
+function bubbleAimDir(dir){ bubbleAngleOffset+=dir*0.12; }
+function bubbleShoot(){
+  const canvas=document.getElementById('bubbleCanvas');
+  if(!canvas)return;
+  const W=canvas.width;
+  // Simulate click at center shifted by offset
+  const angle=Math.PI/2+bubbleAngleOffset;
+  bubbleFire(W/2+Math.cos(Math.PI-angle)*100, 100);
+}
+
+let bubbleFire=()=>{};
+
+function initBubble(){
+  if(bubbleAnimId)cancelAnimationFrame(bubbleAnimId);
+  const canvas=document.getElementById('bubbleCanvas');
+  if(!canvas)return;
+
+  const maxW=Math.min(380,window.innerWidth-28);
+  canvas.width=maxW; canvas.height=Math.round(maxW*1.37);
+
+  if(isMobile()){
+    document.getElementById('bubbleControlsInfo').textContent='Use ◀ ▶ to aim | Tap 🫧 button to shoot!';
+    document.getElementById('bubbleVirtControls').style.display='flex';
+  }
+
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const COLS=8,ROWS=7;
+  const R=Math.round(W/(COLS*2+1));
+  const COLORS=['#e17055','#0984e3','#00b894','#fdcb6e','#a29bfe','#fd79a8'];
+
+  let grid=[],bullet=null,nextColor,score=0,gameWon=false,gameLost=false;
+  let mX=W/2,mY=H/2;
+  bubbleAngleOffset=0;
+
+  function bx(row,col){return col*R*2+R+(row%2===0?0:R)+Math.round(W*0.03);}
+  function by(row){return row*R*1.82+R+30;}
+
+  function initGrid(){
+    grid=[];
+    for(let r=0;r<ROWS;r++){
+      grid[r]=[];
+      const cols=r%2===0?COLS:COLS-1;
+      for(let c=0;c<cols;c++) grid[r][c]=Math.random()<0.88?COLORS[Math.floor(Math.random()*COLORS.length)]:null;
+    }
+    nextColor=COLORS[Math.floor(Math.random()*COLORS.length)];
+  }
+
+  function drawBubble(x,y,color,r=R){
+    if(!color)return;
+    const g=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r);
+    g.addColorStop(0,'rgba(255,255,255,0.7)'); g.addColorStop(0.4,color); g.addColorStop(1,'rgba(0,0,0,0.25)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=1.5; ctx.stroke();
+  }
+
+  function getNeighbors(r,c){
+    const off=r%2===0?[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]]:[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]];
+    return off.map(([dr,dc])=>[r+dr,c+dc]).filter(([nr,nc])=>nr>=0&&nr<grid.length&&nc>=0&&nc<(grid[nr]||[]).length);
+  }
+
+  function findMatches(r,c,col,vis=[]){
+    const k=`${r},${c}`;
+    if(vis.includes(k)||!grid[r]||grid[r][c]!==col)return[];
+    vis.push(k); const m=[{r,c}];
+    for(const[nr,nc]of getNeighbors(r,c)) m.push(...findMatches(nr,nc,col,vis));
+    return m;
+  }
+
+  function checkMatches(row,col){
+    const color=grid[row][col];
+    const matches=findMatches(row,col,color);
+    if(matches.length>=3){
+      matches.forEach(({r,c})=>{grid[r][c]=null;});
+      score+=matches.length*10; addXP(matches.length*2); saveState();
+    }
+  }
+
+  function snapBullet(){
+    if(!bullet)return;
+    let bestRow=-1,bestCol=-1,bestDist=9999;
+    for(let r=0;r<ROWS+1;r++){
+      const maxC=r%2===0?COLS:COLS-1;
+      for(let c=0;c<maxC;c++){
+        if(grid[r]&&grid[r][c])continue;
+        const ddx=bullet.x-bx(r,c),ddy=bullet.y-by(r,c);
+        const d=Math.sqrt(ddx*ddx+ddy*ddy);
+        if(d<bestDist){bestDist=d;bestRow=r;bestCol=c;}
+      }
+    }
+    if(bestRow>=0&&bestCol>=0){
+      if(!grid[bestRow])grid[bestRow]=[];
+      grid[bestRow][bestCol]=bullet.color;
+      checkMatches(bestRow,bestCol);
+    }
+    bullet=null;
+    if(grid[ROWS-1]&&grid[ROWS-1].some(c=>c)) gameLost=true;
+    if(grid.every(row=>row.every(c=>!c))) gameWon=true;
+    nextColor=COLORS[Math.floor(Math.random()*COLORS.length)];
+  }
+
+  function doShoot(tx,ty){
+    if(bullet)return;
+    const bxc=W/2,byc=H-38;
+    const angle=Math.atan2(ty-byc,tx-bxc);
+    if(ty>=byc-10)return;
+    bullet={x:bxc,y:byc,dx:Math.cos(angle)*9,dy:Math.sin(angle)*9,color:nextColor};
+  }
+
+  // Expose to outer bubbleShoot
+  bubbleFire=(tx,ty)=>doShoot(tx,ty);
+
+  canvas.addEventListener('mousemove',e=>{const rect=canvas.getBoundingClientRect();const sx=canvas.width/rect.width;const sy=canvas.height/rect.height;mX=(e.clientX-rect.left)*sx;mY=(e.clientY-rect.top)*sy;});
+  canvas.addEventListener('click',e=>{const rect=canvas.getBoundingClientRect();const sx=canvas.width/rect.width;const sy=canvas.height/rect.height;doShoot((e.clientX-rect.left)*sx,(e.clientY-rect.top)*sy);});
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();const rect=canvas.getBoundingClientRect();const sx=canvas.width/rect.width;const sy=canvas.height/rect.height;const t=e.touches[0];mX=(t.clientX-rect.left)*sx;mY=(t.clientY-rect.top)*sy;doShoot(mX,mY);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();const rect=canvas.getBoundingClientRect();const sx=canvas.width/rect.width;const sy=canvas.height/rect.height;const t=e.touches[0];mX=(t.clientX-rect.left)*sx;mY=(t.clientY-rect.top)*sy;},{passive:false});
+
+  const spKey=e=>{if(e.code==='Space')doShoot(mX,mY);};
+  document.addEventListener('keydown',spKey);
+
+  initGrid();
+
+  function loop(){
+    ctx.fillStyle='#0f0f23'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.fillRect(0,0,W,26);
+    ctx.fillStyle='white'; ctx.font=`bold ${Math.round(W*0.04)}px Segoe UI`;
+    ctx.fillText(`Score: ${score}`,10,18);
+    ctx.textAlign='center'; ctx.fillText('🫧 Bubble Shooter',W/2,18); ctx.textAlign='left';
+
+    if(!gameWon&&!gameLost&&bullet){
+      bullet.x+=bullet.dx; bullet.y+=bullet.dy;
+      if(bullet.x-R<8){bullet.x=8+R;bullet.dx*=-1;}
+      if(bullet.x+R>W-8){bullet.x=W-8-R;bullet.dx*=-1;}
+      if(bullet.y-R<28) snapBullet();
+      else{
+        for(let r=0;r<grid.length;r++){
+          for(let c=0;c<(grid[r]||[]).length;c++){
+            if(!grid[r][c])continue;
+            const ddx=bullet.x-bx(r,c),ddy=bullet.y-by(r,c);
+            if(Math.sqrt(ddx*ddx+ddy*ddy)<R*1.88){snapBullet();break;}
+          }
+          if(!bullet)break;
+        }
+      }
+      if(bullet&&bullet.y>H) bullet=null;
+    }
+
+    // Draw grid
+    for(let r=0;r<grid.length;r++) for(let c=0;c<(grid[r]||[]).length;c++) if(grid[r][c]) drawBubble(bx(r,c),by(r),grid[r][c]);
+    if(bullet) drawBubble(bullet.x,bullet.y,bullet.color);
+
+    // Shooter
+    const sx=W/2,sy=H-38;
+    const angle=Math.atan2(mY-sy,mX-sx);
+    ctx.strokeStyle='rgba(255,255,255,0.18)'; ctx.lineWidth=1.5; ctx.setLineDash([5,6]);
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+Math.cos(angle)*70,sy+Math.sin(angle)*70);ctx.stroke();
+    ctx.setLineDash([]);
+    drawBubble(sx,sy,nextColor,R+2);
+
+    // Bottom hint
+    ctx.fillStyle='rgba(255,255,255,0.06)'; ctx.fillRect(0,H-46,W,46);
+    ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font=`${Math.round(W*0.03)}px Segoe UI`;
+    ctx.textAlign='center';
+    ctx.fillText(isMobile()?'Tap canvas or use buttons below':'Click or tap to shoot',W/2,H-12);
+    ctx.textAlign='left';
+
+    if(gameWon){
+      ctx.fillStyle='rgba(0,0,0,0.76)'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#ffe066'; ctx.font=`bold ${Math.round(W*0.09)}px Segoe UI`; ctx.textAlign='center';
+      ctx.fillText('🎉 YOU WIN!',W/2,H/2-20);
+      ctx.fillStyle='white'; ctx.font=`${Math.round(W*0.065)}px Segoe UI`;
+      ctx.fillText(`Score: ${score}`,W/2,H/2+20); ctx.textAlign='left';
+      cancelAnimationFrame(bubbleAnimId); document.removeEventListener('keydown',spKey); return;
+    }
+    if(gameLost){
+      ctx.fillStyle='rgba(0,0,0,0.76)'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#ff6b6b'; ctx.font=`bold ${Math.round(W*0.09)}px Segoe UI`; ctx.textAlign='center';
+      ctx.fillText('💥 GAME OVER',W/2,H/2-20);
+      ctx.fillStyle='white'; ctx.font=`${Math.round(W*0.065)}px Segoe UI`;
+      ctx.fillText(`Score: ${score}`,W/2,H/2+20); ctx.textAlign='left';
+      cancelAnimationFrame(bubbleAnimId); document.removeEventListener('keydown',spKey); return;
+    }
+
+    bubbleAnimId=requestAnimationFrame(loop);
+  }
+  bubbleAnimId=requestAnimationFrame(loop);
+}
+
+// ============================================================
+//  WINDOW RESIZE — re-init active game
+// ============================================================
+let resizeTimer=null;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(document.getElementById('gameCar').classList.contains('active')) startCarGame();
+    if(document.getElementById('gameBubble').classList.contains('active')) initBubble();
+  },300);
+});
+
+// ============================================================
+//  INIT
+// ============================================================
+initTTT();
+</script>
+</body>
+</html>
